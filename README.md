@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Email Onebox - Basic React Setup
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple email management system built with basic React (no build tools required).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 📧 Email account management
+- 📨 Email viewing and organization
+- 🔗 Multi-provider support (Gmail, Outlook, Yahoo)
+- 📱 Responsive design
+- ⚡ No build tools needed - runs directly in browser
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Install dependencies
+npm install
 
-## Expanding the ESLint configuration
+# Start the development server
+npm start
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Or use
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will be available at `http://localhost:3000` (or another port if 3000 is busy).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## How It Works
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+This is a **basic React setup** that:
+- Uses React and ReactDOM from CDN (no build step required)
+- Uses Babel standalone for JSX transformation
+- Runs with a simple static file server (`serve`)
+- No TypeScript, no Vite, no complex tooling
+
+## Project Structure
+
 ```
+frontend/
+├── index.html          # Main HTML file with embedded React app
+├── package.json        # Simple package configuration
+└── public/            # Static assets
+```
+
+## Usage
+
+1. **Add Email Accounts**: Click "Add Account" to connect your email providers
+2. **Sync Emails**: Click "Sync Emails" to load your emails
+3. **View Emails**: Click on any email to view details
+4. **Quick Actions**: Use the quick action buttons for common tasks
+
+## Demo Data
+
+The app comes with demo emails for testing:
+- Hello there (from john@example.com)
+- Meeting tomorrow (from jane@example.com)  
+- Weekly Update (from newsletter@company.com)
+
+## Customization
+
+The entire app is contained in `index.html` - you can easily modify:
+- Styling (CSS is embedded)
+- Functionality (React components are embedded)
+- Add new features by editing the JavaScript code
+
+No build process required - just edit and refresh!

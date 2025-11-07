@@ -1,13 +1,256 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
-  </head>
-  <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Onebox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .email-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        .email-item:hover {
+            background-color: #f8f9fa;
+        }
+        .loading {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+        .error {
+            color: #dc3545;
+            background-color: #f8d7da;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .success {
+            color: #155724;
+            background-color: #d4edda;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    
+    <!-- React and ReactDOM from CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel for JSX transformation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Your basic React app -->
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        
+        function App() {
+            const [emails, setEmails] = useState([]);
+            const [loading, setLoading] = useState(false);
+            const [error, setError] = useState('');
+            const [message, setMessage] = useState('');
+            const [showAddAccount, setShowAddAccount] = useState(false);
+            const [accounts, setAccounts] = useState([
+                { id: 1, email: 'demo@example.com', provider: 'Gmail' }
+            ]);
+            
+            const [newAccount, setNewAccount] = useState({
+                email: '',
+                password: '',
+                provider: 'gmail'
+            });
+            
+            // Demo emails for testing
+            const demoEmails = [
+                { id: 1, from: 'john@example.com', subject: 'Hello there', date: '2024-01-15', preview: 'This is a test email...' },
+                { id: 2, from: 'jane@example.com', subject: 'Meeting tomorrow', date: '2024-01-14', preview: 'Don\'t forget about our meeting...' },
+                { id: 3, from: 'newsletter@company.com', subject: 'Weekly Update', date: '2024-01-13', preview: 'Here\'s what happened this week...' }
+            ];
+            
+            useEffect(() => {
+                // Load demo emails on component mount
+                setEmails(demoEmails);
+            }, []);
+            
+            const handleAddAccount = () => {
+                if (newAccount.email && newAccount.password) {
+                    const newAcc = {
+                        id: accounts.length + 1,
+                        email: newAccount.email,
+                        provider: newAccount.provider.charAt(0).toUpperCase() + newAccount.provider.slice(1)
+                    };
+                    setAccounts([...accounts, newAcc]);
+                    setNewAccount({ email: '', password: '', provider: 'gmail' });
+                    setShowAddAccount(false);
+                    setMessage('Account added successfully!');
+                    setTimeout(() => setMessage(''), 3000);
+                } else {
+                    setError('Please fill in all fields');
+                    setTimeout(() => setError(''), 3000);
+                }
+            };
+            
+            const handleSyncEmails = () => {
+                setLoading(true);
+                setError('');
+                
+                // Simulate API call
+                setTimeout(() => {
+                    setEmails(demoEmails);
+                    setLoading(false);
+                    setMessage('Emails synced successfully!');
+                    setTimeout(() => setMessage(''), 3000);
+                }, 1500);
+            };
+            
+            const handleEmailClick = (email) => {
+                alert(`Email from: ${email.from}\nSubject: ${email.subject}\n\nThis would open the full email content.`);
+            };
+            
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1>📧 Email Onebox</h1>
+                        <p>Simple Email Management System</p>
+                    </div>
+                    
+                    {error && <div className="error">{error}</div>}
+                    {message && <div className="success">{message}</div>}
+                    
+                    <div className="section">
+                        <h2>Connected Accounts</h2>
+                        {accounts.map(account => (
+                            <div key={account.id} style={{marginBottom: '10px', padding: '10px', backgroundColor: '#f8f9fa', borderRadius: '4px'}}>
+                                <strong>{account.email}</strong> - {account.provider}
+                            </div>
+                        ))}
+                        <button className="button" onClick={() => setShowAddAccount(!showAddAccount)}>
+                            {showAddAccount ? 'Cancel' : 'Add Account'}
+                        </button>
+                        
+                        {showAddAccount && (
+                            <div style={{marginTop: '15px', padding: '15px', border: '1px solid #ddd', borderRadius: '4px'}}>
+                                <h3>Add New Account</h3>
+                                <input
+                                    type="email"
+                                    placeholder="Email address"
+                                    className="input"
+                                    value={newAccount.email}
+                                    onChange={(e) => setNewAccount({...newAccount, email: e.target.value})}
+                                />
+                                <input
+                                    type="password"
+                                    placeholder="Password"
+                                    className="input"
+                                    value={newAccount.password}
+                                    onChange={(e) => setNewAccount({...newAccount, password: e.target.value})}
+                                />
+                                <select
+                                    className="input"
+                                    value={newAccount.provider}
+                                    onChange={(e) => setNewAccount({...newAccount, provider: e.target.value})}
+                                >
+                                    <option value="gmail">Gmail</option>
+                                    <option value="outlook">Outlook</option>
+                                    <option value="yahoo">Yahoo</option>
+                                </select>
+                                <button className="button" onClick={handleAddAccount}>Add Account</button>
+                            </div>
+                        )}
+                    </div>
+                    
+                    <div className="section">
+                        <h2>Emails</h2>
+                        <button className="button" onClick={handleSyncEmails} disabled={loading}>
+                            {loading ? 'Syncing...' : 'Sync Emails'}
+                        </button>
+                        
+                        {loading && <div className="loading">Loading emails...</div>}
+                        
+                        <div style={{marginTop: '15px'}}>
+                            {emails.length === 0 ? (
+                                <p>No emails found. Click "Sync Emails" to load emails.</p>
+                            ) : (
+                                emails.map(email => (
+                                    <div key={email.id} className="email-item" onClick={() => handleEmailClick(email)}>
+                                        <div style={{display: 'flex', justifyContent: 'space-between'}}>
+                                            <strong>{email.from}</strong>
+                                            <span style={{color: '#666'}}>{email.date}</span>
+                                        </div>
+                                        <div>{email.subject}</div>
+                                        <div style={{color: '#666', fontSize: '14px'}}>{email.preview}</div>
+                                    </div>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                    
+                    <div className="section">
+                        <h2>Quick Actions</h2>
+                        <button className="button" onClick={() => alert('Compose email functionality would open here')}>
+                            Compose Email
+                        </button>
+                        <button className="button" onClick={() => alert('Settings would open here')}>
+                            Settings
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+        
+        // Render the app
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
 </html>
