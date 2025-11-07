@@ -27,8 +27,6 @@ export class SlackNotifier {
     }
 
     try {
-      const message = this.formatEmailMessage(email);
-
       await this.client.chat.postMessage({
         channel: this.channelId,
         blocks: [

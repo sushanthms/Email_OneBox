@@ -96,7 +96,7 @@ export class ImapManager extends EventEmitter {
   }
 
   stopAllSyncs(): void {
-    this.clients.forEach((client, accountId) => {
+    this.clients.forEach((client) => {
       client.disconnect();
     });
     logger.info('All syncs stopped');

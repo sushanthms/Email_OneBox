@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { config } from '../../config/env';
-import { Email, EmailCategory } from '../../types';
+import { Email } from '../../types';
 import logger from '../../utils/logger';
 
 export class WebhookDispatcher {

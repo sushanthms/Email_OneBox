@@ -3,7 +3,6 @@ import { config } from '../config/env';
 
 const ALGORITHM = 'aes-256-gcm';
 const IV_LENGTH = 16;
-const SALT_LENGTH = 64;
 const TAG_LENGTH = 16;
 const KEY = Buffer.from(config.security.encryptionKey);
 
